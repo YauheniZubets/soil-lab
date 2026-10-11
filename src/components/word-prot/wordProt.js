@@ -18,10 +18,10 @@ export const WordProt = (props) => {
     const [cl, setCl] = useState(false);
 
     const cbStartDownloadWater = (ev) => {
-        // const targ = ev.target;
-        // const protocolFromBut = targ.id;
+        const targ = ev.target;
+        const protocolFromBut = targ.id;
         if (isFinite(protName)) downloadWater(String(protName), String(protYear));
-        //  setCl(!cl);
+        setCl(!cl);
     };
 
     const downloadWater = async (prot, year) => {

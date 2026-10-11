@@ -12,7 +12,7 @@ export const ComplexEstimate = (props) => {
 
     },[]);
 
-    const cbSave = (e) => {
+    const cbSave = () => {
       let allArr = [];
 
       const saveFullEstFromFire = async () => {

@@ -9,6 +9,7 @@ import { getDocs, query, collection, where, getDoc, doc, limit, startAfter } fro
 import { EstimateTable } from "../estimate-table/EstimateTable";
 import { MonthEstimate } from "../monthEstimate/monthEstimate";
 import { PaginationRounded } from "../pagination/Pagination";
+import { PhRegJourn } from "../phRegJourn/phRegJourn";
 import './objectsList.css';
 
 export const ObjectsList = () => {
@@ -48,9 +49,10 @@ export const ObjectsList = () => {
           const date = new Date(data?.date.seconds * 1000);
           const arrData = [data?.protocol, data?.code, date, data?.sum];
           allArr.push(arrData);
+          
           representedSum += +data?.sum;
         });
-        allArr.sort((a, b) => b[0] - a[0]);
+        allArr.sort((a, b) => (+b[0]) - (+a[0]));
         setDataList([...allArr]);
         setRepresSum(representedSum.toFixed(2));
         return allArr;
@@ -160,6 +162,9 @@ export const ObjectsList = () => {
             </div>
             <div>
                 <ComplexEstimate choosedYear={choosedYear} choosedMonth={choosedMonth}/>
+            </div>
+            <div>
+                <PhRegJourn choosedYear={choosedYear} />
             </div>
             <div className="objects-list">
                 <div className="objects-list-header">
