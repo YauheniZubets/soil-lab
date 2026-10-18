@@ -127,8 +127,8 @@ const loadingObjectProcess = async (files) => { // последовательн�
 
 const cbLoad = async e => {
   const files = e.target.files;
-  if (files.length > 5) {
-    alert("Не более 5 файлов!");
+  if (files.length > 10) {
+    alert("Не более 10 файлов!");
     e.preventDefault();
   } else {
     await loadingObjectProcess(files);

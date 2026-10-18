@@ -7,8 +7,6 @@ import ExcelDateToJSDate from '../base-data/convertDate';
 import { sumBase, sumWithComp, sum2017, sumCur } from '../base-data/calc-price';
 import { price, factorsMonth2026, factorByChoosedMonth } from '../base-data/price';
 
-// import { writeSumInFire, getSumIfExist } from './api';
-
 const writeSumInFire = async (year, protFromRed, codeFromRed, date, sumFromWork, sumComputed, summa2017, sumRes, waterData, allQuan) => {
   try {
       await setDoc(doc(db, `${year}`, String(protFromRed)), {
@@ -16,7 +14,7 @@ const writeSumInFire = async (year, protFromRed, codeFromRed, date, sumFromWork,
           code: codeFromRed || '-',
           date: date,
           sumFromWork: +sumFromWork, // сумма по испытаниям
-          sumComputed: +sumComputed, // сумма с ком услугами
+          sumComputed: +sumComputed, // сумма с комп. услугами
           summa2017: +summa2017, // в ценах 2017г
           sum: +sumRes, // итоговая сумма
           waterData: waterData, // инфа по воде
@@ -66,7 +64,7 @@ export function* addObjectSaga() {
     const summma2017 = sum2017(sumComputed); // сумма в новых рублях в ценах 2017
     const estimateMonth = dateNormalized.getMonth(); // месяц для коэффициента
     const currentFactor = factorByChoosedMonth(factorsMonth2026, estimateMonth); // текущий коэффициент
-    const sumRes = sumCur(summma2017, currentFactor); // итоговая сумма в текущий месяц
+    const sumRes = sumCur(summma2017, currentFactor); // итоговая сумма с учетом коэффициентов
 
     try {
         yield put(addObjectRequested());

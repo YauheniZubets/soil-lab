@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
-import { price, factorsMonth2025, factorsMonth2026, factorByChoosedMonth } from '../../base-data/price';
+import { price, factorsMonth2026, factorByChoosedMonth, factorsCurrent, factorsCurrentStr, maisLettersStr } from '../../base-data/price';
 import { db } from "../firebase/init";
-import { doc, getDoc, query, collection } from "firebase/firestore";
+import { doc, getDoc } from "firebase/firestore";
 import * as ExcelJS from 'exceljs';
 
 export const EachObjEstimate = (props) => {
@@ -57,15 +57,6 @@ export const EachObjEstimate = (props) => {
     return arr;
   };
 
-  // const sumBase = (allQuan) => {
-  //   let sum = 0;
-  //   for (let i = 0; i < price.length; i++) {
-  //     const element = price[i];
-  //     sum += allQuan[i] * element['price'];
-  //   }
-  //   return sum;
-  // }
-
   const cbSave = (e) => downloadEstimateData(protName, protYear);
 
   const saveExcEst = () => {
@@ -102,7 +93,7 @@ export const EachObjEstimate = (props) => {
 
       const row2 = worksheet.addRow(); // название
       worksheet.mergeCells('A2:G2');
-      row2.getCell(4).value = 'Испытательная лаборатория (отдел №12)';
+      row2.getCell(4).value = 'Испытательная лаборатория ИТЦ';
       row2.font = {
         name: 'Times New Roman',
         color: { argb: 'black' },
@@ -212,7 +203,8 @@ export const EachObjEstimate = (props) => {
         color: { argb: 'black' },
         size: 12,
       };
-      row4.getCell(7).value = sumFromWork;
+      row4.getCell(7).value = {formula: 'SUM(G5:G20)', result: sumFromWork};
+      row4.getCell(8).value = sumFromWork;
 
       const row5 = worksheet.addRow();
       row5.getCell(1).value = '18';
@@ -220,7 +212,8 @@ export const EachObjEstimate = (props) => {
       worksheet.getCell('B22').alignment = { wrapText: true };
       row5.getCell(3).value = 'п. 2.18 д';
       row5.getCell(6).value = '1,2';
-      row5.getCell(7).value = sumComputed;
+      row5.getCell(7).value = {formula: 'G21*F22', result: sumComputed};
+      row5.getCell(8).value = sumComputed;
       row5.font = {
         name: 'Times New Roman',
         color: { argb: 'black' },
@@ -236,31 +229,32 @@ export const EachObjEstimate = (props) => {
       worksheet.getCell('B23').alignment = { wrapText: true };
       worksheet.getCell('D23').alignment = { wrapText: true };
       row6.getCell(4).value = `${sumComputed} * 1000 * 0.00013164 * 1.0914`;
-      row6.getCell(7).value = summa2017;
+      row6.getCell(7).value = { formula: 'ROUND(G22*1000*0.00013164*1.0914, 2)', result: summa2017 };
+      row6.getCell(8).value = summa2017;
       row6.font = {
         name: 'Times New Roman',
         color: { argb: 'black' },
         size: 12,
       };
-      row6.height = 49;
+      row6.height = 38;
 
       const row7 = worksheet.addRow();
       row7.getCell(1).value = '20';
-      row7.getCell(2).value = 'Письмо МАиС РБ № 04-3-03/1433 от 31.01.2018, приказ МАиС №23 от 30.01.2019, письмо МАиС РБ от 05.04.2019 №04-3-03/4689, письмо МАиС РБ от 30.04.2020 №04-3-03/5416, письмо МАиС РБ от 12.04.2021 №04-3-03/4433,   письмо МАиС РБ от 04.05.2023 №04-3-04/5871, письмо МАиС РБ от 19.04.2024 №04.3-05/5157, письмо МАиС РБ от 21.03.2025 №04.3-05/4106';
+      row7.getCell(2).value = maisLettersStr;
       worksheet.mergeCells('B24:C24');
       worksheet.mergeCells('D24:F24');
       worksheet.getCell('B24').alignment = { wrapText: true };
       worksheet.getCell('D24').alignment = { wrapText: true };
       const estimateMonth = dateFired.getMonth();
       const currentFactor = factorByChoosedMonth(factorsMonth2026, estimateMonth); // текущий коэффициент
-      row7.getCell(4).value = `${summa2017} * 1.0821 * 1.0655 * 1.0757 * 1.0826 * 1.1295 * 1.1069 * 1.1402 * 1.1735 * ${currentFactor ? currentFactor : ''}`;
+      row7.getCell(4).value = `${summa2017} * ${String(factorsCurrentStr)} * ${currentFactor ? currentFactor : ''}`;
       row7.getCell(7).value = sumRes;
       row7.font = {
         name: 'Times New Roman',
         color: { argb: 'black' },
         size: 12,
       };
-      row7.height = 110;
+      row7.height = 140;
 
       const row8 = worksheet.addRow();
       row8.getCell(1).value = `Итого сумма с учетом прогнозных индексов в ценах на ${monthRus(dateFired)} ${new Date(dateFired).getFullYear()}, руб`;
@@ -277,8 +271,8 @@ export const EachObjEstimate = (props) => {
       row9.getCell(1).value = '';
 
       const row10 = worksheet.addRow();
-      row10.getCell(1).value = 'Начальник УИИ';
-      row10.getCell(5).value = 'Д.О. Кудревич';
+      row10.getCell(1).value = 'Начальник ИТЦ';
+      row10.getCell(5).value = 'А.О. Жупина';
       row10.font = {
         name: 'Times New Roman',
         color: { argb: 'black' },
@@ -306,7 +300,7 @@ export const EachObjEstimate = (props) => {
           const url = window.URL.createObjectURL(blob);
           const anchor = document.createElement('a');
           anchor.href = url;
-          anchor.download = 'download.xlsx';
+          anchor.download = `Смета_${codeFired}.xlsx`;
           anchor.click();
           window.URL.revokeObjectURL(url);
         });
