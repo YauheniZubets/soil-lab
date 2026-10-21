@@ -27,20 +27,24 @@ const estimateStatus = useSelector(state=>state.closeEstimate);
 const loadStatus = useSelector(state => state.loadStatus);
 
 function number_rows( main_rows) { // удаляет пустые строки с конца листа excel
-  return main_rows.filter(el => Number.isInteger(el[0] && el[1]))
+  return main_rows.filter(el => Number.isInteger(el[0] && el[3]))
 };
 
 function sortAllStatment (allNumbes, arr) { //подсчет кол-ва в ведомости плюсов
   arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+  ;
   
   
   allNumbes.forEach(el => {
     if (el[7] === '+') arr[0] +=1;
     if (el[8] && el[7] === '+') arr[1] +=1;
-    if ((el[8] && el[11] === '+') || (el[8] && el[14] === '+')) arr[2] +=1;
+    if (el[8] && el[11] === '+') arr[2] +=1;
+    if (el[8] && el[14] === '+') arr[2] +=1;
     if (el[9] && el[7] === '+') arr[3] +=1;
-    if ((el[9] && el[11] === '+') || (el[9] && el[14] === '+')) arr[4] +=1;
-    if ((el[10] === '+') || (el[9] && el[14] === '+')) arr[5] +=1;
+    if (el[9] && el[11] === '+') arr[4] +=1;
+    if (el[9] && el[14] === '+') arr[4] +=1;
+    if (el[10] === '+') arr[5] +=1;
+    if (el[9] && el[14] === '+') arr[5] +=1;
     if (el[11] === '+') arr[6] +=1;
     if (el[12] === '+') arr[7] +=1;
     if (el[13] === '+') arr[8] +=1;
@@ -49,6 +53,7 @@ function sortAllStatment (allNumbes, arr) { //подсчет кол-ва в ве
     if (el[16] === '+') arr[11] +=1;
     if (el[17] === '+') arr[12] +=1;
   });
+  
   return arr;
 };
 
@@ -74,10 +79,13 @@ const gettingMainDataFromInp = (addingFile) => {
     
     headers.splice(1, 2, 'Влажность песчаных грунтов', 'Влажность глинистых грунтов', 'Плотность песчаных грунтов', 'Плотность глинистых грунтов');
     dispatch(setHeaders(headers));
+    console.log('headers: ', headers);
     // setHeaders(headers); //сделан дубликат в редакс это потом удалить
     
     const main_rows = sheetData.slice(9);
+    console.log('main_rows: ', main_rows);
     const usefulNumbers = number_rows(main_rows);
+    console.log('usefulNumbers: ', usefulNumbers);
     
     dispatch(setMainData(usefulNumbers));
     // setQuantity(sortAllStatment(usefulNumbers)); //добавляем в массив количества всех показателей
