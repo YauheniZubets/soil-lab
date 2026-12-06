@@ -40,7 +40,7 @@ export const PhRegJourn = (props) => {
     
     const saveExcPhJ = () => {
         const workbook = new ExcelJS.Workbook();
-        const worksheet = workbook.addWorksheet('Смета', {
+        const worksheet = workbook.addWorksheet('Журнал учета образцов воды', {
             pageSetup:{paperSize: 9, orientation:'landscape'},
             views: [{style: 'pageLayout'}]
         });
@@ -102,9 +102,6 @@ export const PhRegJourn = (props) => {
         });
       
     }
-    
-
-    
 
     return (
         <div>

@@ -10,6 +10,9 @@ import { EstimateTable } from "../estimate-table/EstimateTable";
 import { MonthEstimate } from "../monthEstimate/monthEstimate";
 import { PaginationRounded } from "../pagination/Pagination";
 import { PhRegJourn } from "../phRegJourn/phRegJourn";
+import { PhResJourn } from "../phResJourn/phResJourn";
+import { PhResInp } from "../phResInp/phResInp";
+import { SteelProt } from "../steelProt/steelProt";
 import './objectsList.css';
 
 export const ObjectsList = () => {
@@ -122,6 +125,8 @@ export const ObjectsList = () => {
                         <div className="objects-list-obj" value={i[0]}>
                             <EachObjEstimate protName={i[0]} protYear={i[2]?.getFullYear()}/>
                         </div>
+                        <SteelProt protName={i[0]} protYear={i[2]?.getFullYear()}/>
+                        <PhResInp prot={i[0]} choosedYear={choosedYear}/>
                         <DeleteObj prot={i[0]} choosedYear={choosedYear}/>
                     </div>
                     {showTable && clickedProt === String(i[0]) && <div><EstimateTable clickedProt={clickedProt} choosedYear={choosedYear} /></div>}
@@ -165,6 +170,9 @@ export const ObjectsList = () => {
             </div>
             <div>
                 <PhRegJourn choosedYear={choosedYear} />
+            </div>
+             <div>
+                <PhResJourn choosedYear={choosedYear} />
             </div>
             <div className="objects-list">
                 <div className="objects-list-header">
