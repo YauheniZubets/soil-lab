@@ -1,9 +1,4 @@
 import { createSlice } from '@reduxjs/toolkit';
-// import { 
-//   addObjectRequested, addOneObjectSucceeded,
-//   addAllObjectsSucceeded, addObjectFailed
-// } from '../saga/actions';
-import { ADD_OBJECT_REQUESTED } from '../saga/actions';
 
 const initialState = {
   isLoading: false,
@@ -35,6 +30,6 @@ export const loadStatus = createSlice({
 })
 
 // Action creators are generated for each case reducer function
-export const { setLoadQuan, addObjectRequested, addObjectSucceeded, addObjectError, isObjectExist } = loadStatus.actions
+export const { addObjectRequested, addObjectSucceeded, addObjectError, isObjectExist } = loadStatus.actions
 
 export default loadStatus.reducer;

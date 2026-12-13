@@ -40,19 +40,19 @@ export const PhResJourn = (props) => {
     
     const saveExcPhJ = () => {
         const workbook = new ExcelJS.Workbook();
-        const worksheet = workbook.addWorksheet('Журнал учета образцов воды', {
+        const worksheet = workbook.addWorksheet('Журнал pH', {
             pageSetup:{paperSize: 9, orientation:'landscape'},
             views: [{style: 'pageLayout'}]
         });
         worksheet.pageSetup.margins = {
-            left: 0.9, right: 0.1,
-            top: 0.75, bottom: 0.75,
-            header: 0.3, footer: 0.3
+            left: 0.4, right: 0.1,
+            top: 0.5, bottom: 0.4,
+            header: 0.1, footer: 0.1
         };
-        worksheet.pageSetup.printTitlesRow = '1:1';
+        worksheet.pageSetup.printTitlesRow = '1:1'; // повтор первой строки
         worksheet.headerFooter.oddFooter = "&RСтраница &P";
         worksheet.columns = [ 
-            {width: 5, style: { font: { name: 'Times New Roman', size: 12} }},
+            {width: 3, style: { font: { name: 'Times New Roman', size: 12} }},
             {width: 15, style: {font: { name: 'Times New Roman', size: 12} }},
             {width: 14, style: { font: { name: 'Times New Roman', size: 12} }},
             {width: 15, style: { font: { name: 'Times New Roman', size: 12} }},
@@ -67,26 +67,27 @@ export const PhResJourn = (props) => {
         row1.eachCell({ includeEmpty: true }, (cell) => {
             cell.alignment = { wrapText: true, vertical: 'top' };
         });
-        row1.getCell(1).value = '№';
         row1.font = {
             name: 'Times New Roman',
             color: { argb: 'black' },
             size: 12,
             bold: true
         };
-        
         row1.alignment ={ horizontal: 'center', vertical: 'middle',  wrapText: true };
-        row1.getCell(2).value = 'Дата поступления, сдачи';
-        row1.getCell(3).value = '№ протокола';
-        row1.getCell(4).value = 'Шифр объекта';
-        row1.getCell(5).value = 'Скважина / образец';
-        row1.getCell(6).value = 'Глубина, м';
-        row1.getCell(7).value = 'Объем пробы, л';
-        row1.getCell(8).value = 'Вид испытания';
-        row1.getCell(9).value = 'Выполнил';
-        row1.getCell(10).value = 'Результаты принял';
+        row1.getCell(1).value = '№ идент.';
+        worksheet.getCell('A1').alignment = {  textRotation: 90 };
+        row1.getCell(2).value = 'Дата измерения / № ведомости';
+        row1.getCell(3).value = '№ скважины / глубина, м';
+        row1.getCell(4).value = 'Тепература воздуха t , °С / Относительная влажность, %';
+        row1.getCell(5).value = 'Калибровка pH метра по буферным растворам';
+        worksheet.mergeCells(row1.number, 5, row1.number, 12);
+        row1.getCell(13).value = 'Измеренное значение';
+        // row1.getCell(7).value = 'Объем пробы, л';
+        // row1.getCell(8).value = 'Вид испытания';
+        // row1.getCell(9).value = 'Выполнил';
+        // row1.getCell(10).value = 'Результаты принял';
         
-        worksheet.addRows(allDataJ);
+        // worksheet.addRows(allDataJ);
 
         // для скачивания
         workbook.xlsx.writeBuffer().then(data => {
@@ -96,7 +97,7 @@ export const PhResJourn = (props) => {
           const url = window.URL.createObjectURL(blob);
           const anchor = document.createElement('a');
           anchor.href = url;
-          anchor.download = 'Журнал_учета_образцов_воды.xlsx';
+          anchor.download = 'Журнал_определения_pH.xlsx';
           anchor.click();
           window.URL.revokeObjectURL(url);
         });

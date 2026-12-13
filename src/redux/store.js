@@ -16,6 +16,7 @@ import descrReducer from './descrReducer';
 import headersReducer from './headersReducer';
 import loadStatusReducer from './loadStatusReducer';
 import sumReducer from './sumReducer';
+import phStatusReducer from './phStatusReducer';
 
 const sagaMiddleware = createSagaMiddleware();
 
@@ -34,6 +35,7 @@ export const store = configureStore({
       description: descrReducer, // текстовое описание объекта
       headers: headersReducer, // заголовки испытаний
       loadStatus: loadStatusReducer, //статус загрузки
+      phStatus: phStatusReducer, //статус загрузки значений ph
       sumRes: sumReducer
     },
     middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(sagaMiddleware),

@@ -50,7 +50,8 @@ export const ObjectsList = () => {
         querySnapshot.forEach((doc) => {
           const data = doc.data();
           const date = new Date(data?.date.seconds * 1000);
-          const arrData = [data?.protocol, data?.code, date, data?.sum];
+          const phVal = data?.pH || '';
+          const arrData = [data?.protocol, data?.code, date, data?.sum, phVal];
           allArr.push(arrData);
           
           representedSum += +data?.sum;
@@ -126,7 +127,7 @@ export const ObjectsList = () => {
                             <EachObjEstimate protName={i[0]} protYear={i[2]?.getFullYear()}/>
                         </div>
                         <SteelProt protName={i[0]} protYear={i[2]?.getFullYear()}/>
-                        <PhResInp prot={i[0]} choosedYear={choosedYear}/>
+                        <PhResInp prot={i[0]} choosedYear={choosedYear} val={i[4]}/>
                         <DeleteObj prot={i[0]} choosedYear={choosedYear}/>
                     </div>
                     {showTable && clickedProt === String(i[0]) && <div><EstimateTable clickedProt={clickedProt} choosedYear={choosedYear} /></div>}

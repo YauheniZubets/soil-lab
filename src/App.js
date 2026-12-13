@@ -27,13 +27,12 @@ const estimateStatus = useSelector(state=>state.closeEstimate);
 const loadStatus = useSelector(state => state.loadStatus);
 
 function number_rows( main_rows) { // удаляет пустые строки с конца листа excel
-  return main_rows.filter(el => Number.isInteger(el[0] && el[3]))
+  return main_rows.filter(el => Number.isFinite(el[0]) && Number.isFinite(el[3]))
 };
 
 function sortAllStatment (allNumbes, arr) { //подсчет кол-ва в ведомости плюсов
   arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
   ;
-  
   
   allNumbes.forEach(el => {
     if (el[7] === '+') arr[0] +=1;
@@ -79,13 +78,10 @@ const gettingMainDataFromInp = (addingFile) => {
     
     headers.splice(1, 2, 'Влажность песчаных грунтов', 'Влажность глинистых грунтов', 'Плотность песчаных грунтов', 'Плотность глинистых грунтов');
     dispatch(setHeaders(headers));
-    console.log('headers: ', headers);
     // setHeaders(headers); //сделан дубликат в редакс это потом удалить
     
     const main_rows = sheetData.slice(9);
-    console.log('main_rows: ', main_rows);
     const usefulNumbers = number_rows(main_rows);
-    console.log('usefulNumbers: ', usefulNumbers);
     
     dispatch(setMainData(usefulNumbers));
     // setQuantity(sortAllStatment(usefulNumbers)); //добавляем в массив количества всех показателей
@@ -100,7 +96,9 @@ const gettingMainDataFromInp = (addingFile) => {
     const sheet2 = workbook.Sheets[sheetName2];
     const sheetData2 = XLSX.utils.sheet_to_json(sheet2, {header: 1});
     const main_rows2 = sheetData2.slice(8);
+    console.log('main_rows2: ', main_rows2);
     const usefulNumbers2 = number_rows(main_rows2);
+    console.log('usefulNumbers2: ', usefulNumbers2);
     dispatch(setKstData([...usefulNumbers2])); //инфо с листа кор к стали
 
     const sheetName3 = workbook.SheetNames[3];

@@ -11,7 +11,6 @@ export const DeleteObj = (props) => {
 
     const cbDel = (ev) => {
         if (!ev) return;
-        // console.log('del', prot, choosedYear);
         dispatch(delObjectRequested([prot, choosedYear]));
     }
 
